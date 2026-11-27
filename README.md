@@ -2,7 +2,7 @@
 
 The official command-line interface for the Hoxly API.
 
-> Status: v0.1.0 (unreleased)
+> Status: v0.1.0
 
 Every operation of the public API is a command, with a flag for each field:
 orders, menus, tables, invoices, cash drawers, reports, reviews, shifts, time
