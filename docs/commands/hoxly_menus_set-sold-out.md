@@ -48,5 +48,5 @@ hoxly menus set-sold-out <id> <item-id> [flags]
 
 ### SEE ALSO
 
-* [hoxly menus](hoxly_menus.md)	 - Menus, their published version, prices and items sold out
+* [hoxly menus](hoxly_menus.md)	 - Digital menus: the editor view, the published menu, prices and stock
 

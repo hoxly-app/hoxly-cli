@@ -1,10 +1,10 @@
 ## hoxly orders
 
-Orders sent to the kitchen, from diners, staff and devices
+Orders from tables and staff
 
 ### Synopsis
 
-Orders sent to the kitchen, from diners, staff and devices.
+Orders from tables and staff.
 
 ```
 hoxly orders [flags]

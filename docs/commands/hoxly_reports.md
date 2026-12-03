@@ -1,10 +1,10 @@
 ## hoxly reports
 
-Sales and kitchen reports over a date range
+Sales and kitchen reports
 
 ### Synopsis
 
-Sales and kitchen reports over a date range.
+Sales and kitchen reports.
 
 ```
 hoxly reports [flags]

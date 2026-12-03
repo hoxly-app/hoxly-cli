@@ -40,5 +40,5 @@ hoxly me get [flags]
 
 ### SEE ALSO
 
-* [hoxly me](hoxly_me.md)	 - The business, plan, role and scopes of the API key
+* [hoxly me](hoxly_me.md)	 - The business and the key making the call
 

@@ -1,10 +1,10 @@
 ## hoxly tables
 
-Tables, their open session (bill) and its orders
+Tables and what is open on each one
 
 ### Synopsis
 
-Tables, their open session (bill) and its orders.
+Tables and what is open on each one.
 
 ```
 hoxly tables [flags]

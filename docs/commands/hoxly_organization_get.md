@@ -41,5 +41,5 @@ hoxly organization get [flags]
 
 ### SEE ALSO
 
-* [hoxly organization](hoxly_organization.md)	 - The business and its legal entities
+* [hoxly organization](hoxly_organization.md)	 - The organization, its legal entities and locations
 

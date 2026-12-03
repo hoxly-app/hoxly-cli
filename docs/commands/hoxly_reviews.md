@@ -1,10 +1,10 @@
 ## hoxly reviews
 
-Private feedback diners left
+Private feedback left by customers
 
 ### Synopsis
 
-Private feedback diners left.
+Private feedback left by customers.
 
 ```
 hoxly reviews [flags]

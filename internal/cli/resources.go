@@ -18,8 +18,8 @@ import (
 
 var camelBoundary = regexp.MustCompile(`([a-z0-9])([A-Z])`)
 
-// kebab turns API names into command and flag names: time_off -> time-off,
-// set_sold_out -> set-sold-out, ubicacionId -> ubicacion-id.
+// kebab turns API names into command and flag names: set_sold_out ->
+// set-sold-out, ubicacionId -> ubicacion-id.
 func kebab(s string) string {
 	return strings.ToLower(strings.ReplaceAll(camelBoundary.ReplaceAllString(s, "$1-$2"), "_", "-"))
 }
@@ -71,8 +71,6 @@ func resourceShort(resource string) string {
 // resourceFallback describes the resources while the contract has no tag
 // descriptions; a tag description, once there, wins.
 var resourceFallback = map[string]string{
-	"cash":         "POS cash drawer sessions and the end-of-day Z report.",
-	"invoices":     "Invoices issued from tables and the POS, and their CSV export.",
 	"locations":    "The business's venues. Most operations take a location id from here.",
 	"me":           "The business, plan, role and scopes of the API key.",
 	"menus":        "Menus, their published version, prices and items sold out.",
@@ -80,16 +78,12 @@ var resourceFallback = map[string]string{
 	"organization": "The business and its legal entities.",
 	"reports":      "Sales and kitchen reports over a date range.",
 	"reviews":      "Private feedback diners left.",
-	"shifts":       "The weekly staff schedule.",
 	"tables":       "Tables, their open session (bill) and its orders.",
-	"time_entries": "Time clock records: clock in, out and breaks.",
-	"time_off":     "Staff time off requests.",
 }
 
 // pageItems names the array that holds the items of each paged operation's
 // answer. TestEveryPagedOperationNamesItsItems keeps it complete.
 var pageItems = map[string]string{
-	"invoices.list":  "invoices",
 	"reports.orders": "rows",
 	"reviews.list":   "reviews",
 }

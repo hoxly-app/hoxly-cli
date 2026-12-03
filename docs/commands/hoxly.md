@@ -5,7 +5,7 @@ Work with the Hoxly API from your terminal
 ### Synopsis
 
 hoxly calls every operation of the Hoxly API: orders, menus, tables,
-invoices, cash, reports, shifts, time off and the time clock of your venues.
+reports and reviews of your venues.
 
 Authenticate once with "hoxly login", or set HOXLY_API_KEY. Create keys in
 Dashboard › Settings › API; keys are read-only unless created with write access.
@@ -26,22 +26,17 @@ Dashboard › Settings › API; keys are read-only unless created with write acc
 ### SEE ALSO
 
 * [hoxly api](hoxly_api.md)	 - Send any request to the API
-* [hoxly cash](hoxly_cash.md)	 - POS cash drawer sessions and the end-of-day Z report
 * [hoxly completion](hoxly_completion.md)	 - Generate the autocompletion script for the specified shell
-* [hoxly invoices](hoxly_invoices.md)	 - Invoices issued from tables and the POS, and their CSV export
-* [hoxly locations](hoxly_locations.md)	 - The business's venues
+* [hoxly locations](hoxly_locations.md)	 - The business's venues and their settings
 * [hoxly login](hoxly_login.md)	 - Save an API key in a profile
 * [hoxly logout](hoxly_logout.md)	 - Remove a saved profile
-* [hoxly me](hoxly_me.md)	 - The business, plan, role and scopes of the API key
-* [hoxly menus](hoxly_menus.md)	 - Menus, their published version, prices and items sold out
-* [hoxly orders](hoxly_orders.md)	 - Orders sent to the kitchen, from diners, staff and devices
-* [hoxly organization](hoxly_organization.md)	 - The business and its legal entities
-* [hoxly reports](hoxly_reports.md)	 - Sales and kitchen reports over a date range
-* [hoxly reviews](hoxly_reviews.md)	 - Private feedback diners left
-* [hoxly shifts](hoxly_shifts.md)	 - The weekly staff schedule
-* [hoxly tables](hoxly_tables.md)	 - Tables, their open session (bill) and its orders
-* [hoxly time-entries](hoxly_time-entries.md)	 - Time clock records: clock in, out and breaks
-* [hoxly time-off](hoxly_time-off.md)	 - Staff time off requests
+* [hoxly me](hoxly_me.md)	 - The business and the key making the call
+* [hoxly menus](hoxly_menus.md)	 - Digital menus: the editor view, the published menu, prices and stock
+* [hoxly orders](hoxly_orders.md)	 - Orders from tables and staff
+* [hoxly organization](hoxly_organization.md)	 - The organization, its legal entities and locations
+* [hoxly reports](hoxly_reports.md)	 - Sales and kitchen reports
+* [hoxly reviews](hoxly_reviews.md)	 - Private feedback left by customers
+* [hoxly tables](hoxly_tables.md)	 - Tables and what is open on each one
 * [hoxly version](hoxly_version.md)	 - Print the CLI and API versions
 * [hoxly whoami](hoxly_whoami.md)	 - Show which key and base URL commands use, and what the key can do
 

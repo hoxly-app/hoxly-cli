@@ -22,7 +22,7 @@ hoxly api <method> <path> [flags]
 
 ```
   hoxly api GET /orders -f status=pending -F limit=20
-  hoxly api GET /invoices -f from=2026-11-01 -f to=2026-11-30 --all
+  hoxly api GET /reviews -f from=2026-11-01 -f to=2026-11-30 --all
   hoxly api PATCH /orders/5b0e9a52-6f1c-4a8e-9d4b-2f7c1e8a9d30 -f status=ready
   hoxly api POST /orders --data @order.json
 ```

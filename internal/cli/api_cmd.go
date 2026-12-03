@@ -29,7 +29,7 @@ where "lines.qty" or "lines[qty]" nests and "options[]" appends.
 
 --all follows the pages of a GET that takes page and pageSize.`,
 		Example: `  hoxly api GET /orders -f status=pending -F limit=20
-  hoxly api GET /invoices -f from=2026-11-01 -f to=2026-11-30 --all
+  hoxly api GET /reviews -f from=2026-11-01 -f to=2026-11-30 --all
   hoxly api PATCH /orders/5b0e9a52-6f1c-4a8e-9d4b-2f7c1e8a9d30 -f status=ready
   hoxly api POST /orders --data @order.json`,
 		Args: func(_ *cobra.Command, args []string) error {
@@ -214,8 +214,8 @@ func splitKey(key string) []string {
 }
 
 // findOperation returns the operation a method and path call, or nil. A
-// path that matches a fixed segment wins over a parameter (/shifts/publish
-// over /shifts/{id}).
+// path that matches a fixed segment wins over a parameter (/orders/draft
+// over /orders/{id}).
 func findOperation(method, path string) *spec.Operation {
 	var found *spec.Operation
 	best := -1

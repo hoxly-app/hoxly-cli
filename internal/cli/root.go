@@ -72,7 +72,7 @@ func NewRoot(app *App) *cobra.Command {
 		Use:   "hoxly",
 		Short: "Work with the Hoxly API from your terminal",
 		Long: `hoxly calls every operation of the Hoxly API: orders, menus, tables,
-invoices, cash, reports, shifts, time off and the time clock of your venues.
+reports and reviews of your venues.
 
 Authenticate once with "hoxly login", or set HOXLY_API_KEY. Create keys in
 Dashboard › Settings › API; keys are read-only unless created with write access.`,

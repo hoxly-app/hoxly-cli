@@ -5,8 +5,7 @@ The official command-line interface for the Hoxly API.
 > Status: v0.1.0
 
 Every operation of the public API is a command, with a flag for each field:
-orders, menus, tables, invoices, cash drawers, reports, reviews, shifts, time
-off and the time clock of your venues.
+orders, menus, tables, reports and reviews of your venues.
 
 ## Install
 
@@ -49,7 +48,7 @@ hoxly logout -p pre
 ## Usage
 
 Commands follow the API: `hoxly <resource> <operation>`, with names in
-kebab-case (`time_off.decide` is `hoxly time-off decide`). Path parameters are
+kebab-case (`menus.set_sold_out` is `hoxly menus set-sold-out`). Path parameters are
 positional arguments, in the order of the path.
 
 ```bash
@@ -59,14 +58,12 @@ hoxly orders list                              # in progress and the last 24 hou
 hoxly orders list --updated-since 2026-11-27T08:00:00Z
 hoxly orders update-status 5b0e9a52-6f1c-4a8e-9d4b-2f7c1e8a9d30 --status ready
 hoxly menus set-sold-out 9a1d4e7b-2c3f-4b8a-a6d5-1e0f2c3b4a59 c7e2b9a4-5d1f-4e3a-8b6c-0a9d8e7f6b12 --sold-out
-hoxly time-off decide 0b2d4f6a-8c1e-4a3b-9d5f-7e9a1c3b5d64 --approve
-hoxly invoices export --from 2026-10-01 --to 2026-12-31 > invoices-q4.csv
+hoxly reviews list --from 2026-11-01 --to 2026-11-30 --status pending
+hoxly reports orders-export --from 2026-10-01 --to 2026-12-31 > orders-q4.csv
 ```
 
 | Resource | Operations |
 | --- | --- |
-| `cash` | `get-drawer`, `list-drawers`, `z-report` |
-| `invoices` | `export`, `get`, `list` |
 | `locations` | `get`, `list` |
 | `me` | `get` |
 | `menus` | `get`, `get-published`, `list`, `set-sold-out`, `update-prices` |
@@ -74,10 +71,7 @@ hoxly invoices export --from 2026-10-01 --to 2026-12-31 > invoices-q4.csv
 | `organization` | `get` |
 | `reports` | `kitchen`, `orders`, `orders-export` |
 | `reviews` | `list`, `update` |
-| `shifts` | `copy-week`, `create`, `delete`, `publish`, `update`, `week` |
 | `tables` | `get`, `list`, `list-orders` |
-| `time-entries` | `export`, `list` |
-| `time-off` | `decide`, `list` |
 
 `hoxly <resource> <operation> --help` lists every flag, the scopes and plan
 feature the operation needs, and an example; [docs/commands](docs/commands/hoxly.md)
@@ -88,10 +82,10 @@ has the same reference as Markdown.
 - Fields are kebab-case flags: `ubicacionId` is `--ubicacion-id`, `pageSize`
   is `--page-size`. Fields inside objects use dots.
 - Booleans are switches: `--sold-out`, or `--sold-out=false`.
-- Flags with fixed values (`--status`, `--kind`, `--rounding`…) are checked
+- Flags with fixed values (`--status`, `--source`, `--rounding`…) are checked
   before sending, and complete in the shell.
-- Fields the API lets you clear take the word `null`: `--member-id null`
-  creates an open shift.
+- Fields the API lets you clear take the word `null`: `--section-id null`
+  changes the prices of the whole menu.
 - Lists of objects, such as an order's `--lines`, take JSON inline or from a
   file: `--lines @lines.json`.
 - `--data` (`-d`) sends a whole JSON body, inline, from a file (`@file`) or
@@ -101,7 +95,7 @@ has the same reference as Markdown.
   hoxly orders create -d @order.json --notes "No onion"
   ```
 
-- Required query parameters (`--from`, `--to`, `--week`…) are checked before
+- Required query parameters (`--from`, `--to`…) are checked before
   sending.
 
 ### Any request
@@ -122,8 +116,8 @@ and `a[]` appends.
 ## Output
 
 Answers are printed as the API sends them, as indented JSON on stdout;
-`--compact` prints one line. The CSV exports (`invoices export`,
-`reports orders-export`, `time-entries export`) are printed as they come:
+`--compact` prints one line. The CSV export (`reports orders-export`)
+is printed as it comes:
 semicolon-separated, decimal comma, UTF-8 with a BOM, ready for a
 spreadsheet. Errors go to stderr, with the API's `code`, `message` and the
 fields it refused. Pipe JSON to `jq` to pick fields:
@@ -136,15 +130,15 @@ hoxly tables list --compact | jq -r '.tables[] | [.zone, .number] | @tsv'
 
 ## Paging
 
-`invoices list`, `reports orders` and `reviews list` answer one page:
+`reports orders` and `reviews list` answer one page:
 `--page` (from 1) and `--page-size` (5 to 100, 25 by default). Each answer
 carries `page`, `pageSize`, `pages` and the filter's totals, with the items
-in `invoices`, `rows` or `reviews`.
+in `rows` or `reviews`.
 
 `--all` follows every page and prints all items as one JSON array:
 
 ```bash
-hoxly invoices list --from 2026-11-01 --to 2026-11-30 --all | jq 'map(.total) | add'
+hoxly reports orders --from 2026-11-01 --to 2026-11-30 --all | jq 'map(.total) | add'
 ```
 
 It asks for 100 items a page unless you pass `--page-size`, starts at
@@ -168,7 +162,7 @@ answers a repeated key with the first answer.
 `429` is retried with backoff, honouring `Retry-After`. Network errors,
 timeouts, `408` and `5xx` are retried only for requests that are safe to
 repeat: `GET`, `DELETE` and `orders create` with its key. Other writes, such
-as `menus update-prices` or `shifts publish`, are sent once, because a retry
+as `menus update-prices` or `orders update-status`, are sent once, because a retry
 could apply them twice. `--max-retries` (2) and `--timeout` (30 s per attempt)
 change this.
 

@@ -56,5 +56,5 @@ hoxly orders create [flags]
 
 ### SEE ALSO
 
-* [hoxly orders](hoxly_orders.md)	 - Orders sent to the kitchen, from diners, staff and devices
+* [hoxly orders](hoxly_orders.md)	 - Orders from tables and staff
 

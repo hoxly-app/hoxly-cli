@@ -1,10 +1,10 @@
 ## hoxly locations
 
-The business's venues
+The business's venues and their settings
 
 ### Synopsis
 
-The business's venues. Most operations take a location id from here.
+The business's venues and their settings.
 
 ```
 hoxly locations [flags]

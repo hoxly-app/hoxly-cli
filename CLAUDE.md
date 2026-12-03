@@ -25,7 +25,7 @@ Each operation needs an example in `internal/cli/examples.go`, and each paged op
 
 CI does not check that the generated file matches the contract: the contract is in the private app repository, and the live `/v1/openapi.json` follows deploys, not this repository, so such a check would fail whenever the two are out of step. Regenerate by hand when the API changes.
 
-Writes without an `Idempotency-Key` (everything but `orders.create`) are retried only on 429: the API rejects those before doing anything, and a retried price change or schedule publish could apply twice.
+Writes without an `Idempotency-Key` (everything but `orders.create`) are retried only on 429: the API rejects those before doing anything, and a retried price change or status change could apply twice.
 
 ## Releasing
 

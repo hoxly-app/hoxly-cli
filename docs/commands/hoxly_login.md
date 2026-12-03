@@ -19,7 +19,7 @@ hoxly login [flags]
 
 ```
   hoxly login
-  hoxly login --profile pre --base-url https://api.pre.hoxly.app/v1
+  hoxly login --profile pre --base-url 
 ```
 
 ### Options

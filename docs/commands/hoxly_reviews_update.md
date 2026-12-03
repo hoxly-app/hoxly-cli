@@ -46,5 +46,5 @@ hoxly reviews update <id> [flags]
 
 ### SEE ALSO
 
-* [hoxly reviews](hoxly_reviews.md)	 - Private feedback diners left
+* [hoxly reviews](hoxly_reviews.md)	 - Private feedback left by customers
 

@@ -42,5 +42,5 @@ hoxly tables list-orders <id> [flags]
 
 ### SEE ALSO
 
-* [hoxly tables](hoxly_tables.md)	 - Tables, their open session (bill) and its orders
+* [hoxly tables](hoxly_tables.md)	 - Tables and what is open on each one
 

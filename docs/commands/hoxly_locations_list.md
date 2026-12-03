@@ -40,5 +40,5 @@ hoxly locations list [flags]
 
 ### SEE ALSO
 
-* [hoxly locations](hoxly_locations.md)	 - The business's venues
+* [hoxly locations](hoxly_locations.md)	 - The business's venues and their settings
 

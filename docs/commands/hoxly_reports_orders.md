@@ -55,5 +55,5 @@ hoxly reports orders [flags]
 
 ### SEE ALSO
 
-* [hoxly reports](hoxly_reports.md)	 - Sales and kitchen reports over a date range
+* [hoxly reports](hoxly_reports.md)	 - Sales and kitchen reports
 

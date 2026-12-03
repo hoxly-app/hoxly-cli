@@ -1,10 +1,10 @@
 ## hoxly me
 
-The business, plan, role and scopes of the API key
+The business and the key making the call
 
 ### Synopsis
 
-The business, plan, role and scopes of the API key.
+The business and the key making the call.
 
 ```
 hoxly me [flags]

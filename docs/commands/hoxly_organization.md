@@ -1,10 +1,10 @@
 ## hoxly organization
 
-The business and its legal entities
+The organization, its legal entities and locations
 
 ### Synopsis
 
-The business and its legal entities.
+The organization, its legal entities and locations.
 
 ```
 hoxly organization [flags]

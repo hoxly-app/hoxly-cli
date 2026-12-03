@@ -1,10 +1,10 @@
 ## hoxly menus
 
-Menus, their published version, prices and items sold out
+Digital menus: the editor view, the published menu, prices and stock
 
 ### Synopsis
 
-Menus, their published version, prices and items sold out.
+Digital menus: the editor view, the published menu, prices and stock.
 
 ```
 hoxly menus [flags]

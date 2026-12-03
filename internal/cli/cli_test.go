@@ -185,14 +185,14 @@ func TestCreateOrderBuildsTheBodyAndSendsAnIdempotencyKey(t *testing.T) {
 func TestOnlyOperationsWithTheHeaderSendAnIdempotencyKey(t *testing.T) {
 	setup(t)
 	api := newFakeAPI(t)
-	r := run(t, "", against(api, "shifts", "publish", "--week", "2026-11-30")...)
+	r := run(t, "", against(api, "orders", "update-status", "o-1", "--status", "ready")...)
 	if r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.err)
 	}
-	if c := api.last(t); c.Header.Get("Idempotency-Key") != "" || c.Body != `{"week":"2026-11-30"}` {
+	if c := api.last(t); c.Header.Get("Idempotency-Key") != "" || c.Body != `{"status":"ready"}` {
 		t.Fatalf("%+v", c)
 	}
-	if r := run(t, "", against(api, "shifts", "publish", "--week", "2026-11-30", "--idempotency-key", "abcdefgh")...); r.code != 2 {
+	if r := run(t, "", against(api, "orders", "update-status", "o-1", "--status", "ready", "--idempotency-key", "abcdefgh")...); r.code != 2 {
 		t.Fatalf("--idempotency-key on an operation without the header: exit %d", r.code)
 	}
 }
@@ -208,25 +208,20 @@ func TestCamelCaseFieldsAreKebabCaseFlags(t *testing.T) {
 	if c.Method != "PATCH" || c.Path != "/menus/menu-1/items/item-1" || c.Body != `{"soldOut":true}` {
 		t.Fatalf("%s %s %s", c.Method, c.Path, c.Body)
 	}
-	run(t, "", against(api, "time-off", "decide", "to-1", "--approve=false", "--note", "Short-staffed")...)
-	if c := api.last(t); c.Path != "/time-off/to-1/decision" || c.Body != `{"approve":false,"note":"Short-staffed"}` {
-		t.Fatalf("%s %s", c.Path, c.Body)
+	run(t, "", against(api, "reports", "orders", "--from", "2026-11-01", "--to", "2026-11-30", "--ubicacion-id", "loc-1")...)
+	if c := api.last(t); c.Path != "/reports/orders" || c.Query != "from=2026-11-01&to=2026-11-30&ubicacionId=loc-1" {
+		t.Fatalf("%s %s", c.Path, c.Query)
 	}
 }
 
 func TestTypedAndNullableFlags(t *testing.T) {
 	setup(t)
 	api := newFakeAPI(t)
-	r := run(t, "", against(api, "shifts", "create", "--member-id", "null", "--job-id", "job-1",
-		"--date", "2026-12-05", "--start", "12:00", "--end", "16:00", "--break-minutes", "30")...)
+	r := run(t, "", against(api, "menus", "update-prices", "m", "--mode", "percent", "--direction", "increase",
+		"--value", "2.5", "--rounding", "none", "--section-id", "null")...)
 	if r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.err)
 	}
-	if b := api.last(t).Body; b != `{"breakMinutes":30,"date":"2026-12-05","end":"16:00","jobId":"job-1","memberId":null,"start":"12:00"}` {
-		t.Fatalf("body = %s", b)
-	}
-	run(t, "", against(api, "menus", "update-prices", "m", "--mode", "percent", "--direction", "increase",
-		"--value", "2.5", "--rounding", "none", "--section-id", "null")...)
 	if b := api.last(t).Body; b != `{"direction":"increase","mode":"percent","rounding":"none","sectionId":null,"value":2.5}` {
 		t.Fatalf("body = %s", b)
 	}
@@ -235,16 +230,16 @@ func TestTypedAndNullableFlags(t *testing.T) {
 func TestQueryFlags(t *testing.T) {
 	setup(t)
 	api := newFakeAPI(t)
-	r := run(t, "", against(api, "invoices", "list", "--from", "2026-11-01", "--to", "2026-11-30",
-		"--ubicacion-id", "loc-1", "--kind", "company", "--page-size", "5")...)
+	r := run(t, "", against(api, "reviews", "list", "--from", "2026-11-01", "--to", "2026-11-30",
+		"--ubicacion-id", "loc-1", "--rating", "2", "--page-size", "5")...)
 	if r.code != 0 {
 		t.Fatalf("exit %d: %s", r.code, r.err)
 	}
-	if q := api.last(t).Query; q != "from=2026-11-01&kind=company&pageSize=5&to=2026-11-30&ubicacionId=loc-1" {
+	if q := api.last(t).Query; q != "from=2026-11-01&pageSize=5&rating=2&to=2026-11-30&ubicacionId=loc-1" {
 		t.Fatalf("query = %s", q)
 	}
-	run(t, "", against(api, "shifts", "delete", "s-1", "--updated-at", "2026-11-27T09:14:03.512Z")...)
-	if c := api.last(t); c.Method != "DELETE" || c.Path != "/shifts/s-1" || c.Query != "updatedAt=2026-11-27T09%3A14%3A03.512Z" || c.Body != "" {
+	run(t, "", against(api, "reports", "orders", "--from", "2026-11-01", "--to", "2026-11-30", "--zone", "Sala 1")...)
+	if c := api.last(t); c.Method != "GET" || c.Query != "from=2026-11-01&to=2026-11-30&zone=Sala+1" || c.Body != "" {
 		t.Fatalf("%+v", c)
 	}
 }
@@ -266,16 +261,16 @@ func TestListAllFollowsPages(t *testing.T) {
 		w.Header().Set("Content-Type", "application/json")
 		switch r.URL.Query().Get("page") {
 		case "1":
-			_, _ = w.Write([]byte(`{"page":1,"pageSize":2,"pages":3,"totals":{"count":5},"invoices":[{"id":"i5"},{"id":"i4"}]}`))
+			_, _ = w.Write([]byte(`{"page":1,"pageSize":2,"pages":3,"totals":{"count":5},"reviews":[{"id":"i5"},{"id":"i4"}]}`))
 		case "2":
-			_, _ = w.Write([]byte(`{"page":2,"pageSize":2,"pages":3,"totals":{"count":5},"invoices":[{"id":"i3"},{"id":"i2"}]}`))
+			_, _ = w.Write([]byte(`{"page":2,"pageSize":2,"pages":3,"totals":{"count":5},"reviews":[{"id":"i3"},{"id":"i2"}]}`))
 		case "3":
-			_, _ = w.Write([]byte(`{"page":3,"pageSize":2,"pages":3,"totals":{"count":5},"invoices":[{"id":"i1"}]}`))
+			_, _ = w.Write([]byte(`{"page":3,"pageSize":2,"pages":3,"totals":{"count":5},"reviews":[{"id":"i1"}]}`))
 		default:
 			w.WriteHeader(400)
 		}
 	}
-	r := run(t, "", against(api, "invoices", "list", "--from", "2026-11-01", "--to", "2026-11-30", "--page-size", "2", "--all", "--compact")...)
+	r := run(t, "", against(api, "reviews", "list", "--from", "2026-11-01", "--to", "2026-11-30", "--page-size", "2", "--all", "--compact")...)
 	if r.code != 0 || r.out != `[{"id":"i5"},{"id":"i4"},{"id":"i3"},{"id":"i2"},{"id":"i1"}]`+"\n" {
 		t.Fatalf("exit %d, out %q, err %q", r.code, r.out, r.err)
 	}
@@ -319,12 +314,12 @@ func TestListAllStopsOnAnEmptyPage(t *testing.T) {
 func TestCSVIsPrintedAsIs(t *testing.T) {
 	setup(t)
 	api := newFakeAPI(t)
-	csv := "\ufeffNúmero;Fecha;Total\r\nF-2026-0001;01/11/2026;12,50\r\n"
+	csv := "\ufeffNúmero;Fecha;Total\r\n1042;01/11/2026;12,50\r\n"
 	api.handler = func(w http.ResponseWriter, _ *http.Request, _ string) {
 		w.Header().Set("Content-Type", "text/csv; charset=utf-8")
 		_, _ = w.Write([]byte(csv))
 	}
-	r := run(t, "", against(api, "invoices", "export", "--from", "2026-11-01", "--to", "2026-11-30", "--compact")...)
+	r := run(t, "", against(api, "reports", "orders-export", "--from", "2026-11-01", "--to", "2026-11-30", "--compact")...)
 	if r.code != 0 || r.out != csv {
 		t.Fatalf("exit %d, out %q, err %q", r.code, r.out, r.err)
 	}
@@ -365,8 +360,8 @@ func TestUsageErrorsExitWithTwo(t *testing.T) {
 		{"orders", "create", "--nope"},
 		{"orders", "create", "--data", "[1]"},
 		{"orders", "create", "--lines", `[{"itemId":`},
-		{"invoices", "list", "--from", "2026-11-01"},
-		{"invoices", "list", "--from", "2026-11-01", "--to", "2026-11-30", "--page-size", "many"},
+		{"reviews", "list", "--from", "2026-11-01"},
+		{"reviews", "list", "--from", "2026-11-01", "--to", "2026-11-30", "--page-size", "many"},
 		{"menus", "set-sold-out", "m"},
 		{"menus", "update-prices", "m", "--value", "null"},
 		{"orders", "list", "--base-url", "http://example.com"},
@@ -424,7 +419,7 @@ func TestAPICommand(t *testing.T) {
 		t.Fatal("POST /orders should get an Idempotency-Key")
 	}
 
-	run(t, "", against(api, "api", "POST", "/shifts/publish", "-f", "week=2026-11-30")...)
+	run(t, "", against(api, "api", "PATCH", "/orders/o-1", "-f", "status=ready")...)
 	if api.last(t).Header.Get("Idempotency-Key") != "" {
 		t.Fatal("an operation without the header takes no Idempotency-Key")
 	}
@@ -436,11 +431,20 @@ func TestAPICommand(t *testing.T) {
 }
 
 func TestFindOperationPrefersFixedSegments(t *testing.T) {
+	// No two operations of the contract share a path but for a fixed segment,
+	// so the count that breaks the tie is checked on matchPath itself.
+	if n, ok := matchPath("/orders/draft", "/orders/draft"); !ok || n != 2 {
+		t.Fatalf("fixed: %d %v", n, ok)
+	}
+	if n, ok := matchPath("/orders/{id}", "/orders/draft"); !ok || n != 1 {
+		t.Fatalf("parameter: %d %v", n, ok)
+	}
 	for _, c := range []struct{ method, path, want string }{
-		{"GET", "/invoices/export", "invoices.export"},
-		{"GET", "/invoices/8e3a1f5c", "invoices.get"},
-		{"POST", "/shifts/publish", "shifts.publish"},
-		{"PATCH", "/shifts/s-1", "shifts.update"},
+		{"GET", "/reports/orders/export", "reports.orders_export"},
+		{"GET", "/reports/orders", "reports.orders"},
+		{"GET", "/menus/m-1/published", "menus.get_published"},
+		{"GET", "/menus/m-1", "menus.get"},
+		{"PATCH", "/orders/o-1", "orders.update_status"},
 		{"GET", "/nowhere", ""},
 	} {
 		op := findOperation(c.method, c.path)
