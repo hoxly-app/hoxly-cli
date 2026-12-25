@@ -29,4 +29,4 @@ Writes without an `Idempotency-Key` (everything but `orders.create`) are retried
 
 ## Releasing
 
-Bump `Version` in `internal/version/version.go` and the status line in the README, then push a tag `v<version>`. The release workflow runs the tests and GoReleaser in the `release` environment, which can require reviewers. Both workflows pin the Go patch release (`go-version`) and the GoReleaser version: `go.mod` only sets the minimum Go, so raise the two pins by hand, to releases at least two weeks old.
+Bump `Version` in `internal/version/version.go` and the status line in the README, then push a tag `v<version>`. The release workflow runs the tests and GoReleaser in the `release` environment, which can require reviewers. Both workflows pin the Go patch release (`go-version`) and the GoReleaser version: `go.mod` only sets the minimum Go, so raise the two pins by hand, to releases at least two weeks old (sooner when the release fixes a vulnerability that `govulncheck ./...` reports in this code).
